@@ -9,6 +9,8 @@
  *    Released by TRON Forum(http://www.tron.org) at 2019/12/11.
  *
  *----------------------------------------------------------------------
+ *    Modified by Yuji Katori at 2026/12/13.
+ *----------------------------------------------------------------------
  */
 #include <sys/machine.h>
 #ifdef CPU_CORE_RL78S3
@@ -18,6 +20,7 @@
  *	Reset handler
  */
 
+#include <stddef.h>
 #include "kernel.h"
 #include "../../../sysdepend.h"
 
@@ -39,6 +42,8 @@ EXPORT void Reset_Handler(void)
 	/* Set System memory area */
 	knl_lowmem_top = (void *)__secend(".dataR");
 	knl_lowmem_limit = (void *)(INTERNAL_RAM_END - EXC_STACK_SIZE);
+	if( (size_t)knl_lowmem_limit - (size_t)knl_lowmem_top > 0x8000 )
+		knl_lowmem_limit = (void *)((size_t)knl_lowmem_top + 0x8000);
 #endif
 
 	/* Startup Kernel */
